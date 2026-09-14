@@ -22,6 +22,8 @@ You can still use your PC while the script is running, as long as you don't obst
 
 `pip install psutil`
 
+`pip install opencv-python-headless`
+
 A custom screenshot of a download button. You can use Snipping Tool or `WIN + SHIFT + S` (example is provided in the archive).
 
 ## Usage

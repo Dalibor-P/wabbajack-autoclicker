@@ -1,7 +1,8 @@
-import pyautogui
 import keyboard
 import time
 import psutil
+
+from button_finder import click_on_image, enable_windows_dpi_awareness
 
 def get_available_networks():
     """
@@ -46,21 +47,8 @@ def measure_network_download_rate(inf):
     print(f"Current net download: {net_in} MB/s")
     return net_in
 
-def click_on_image(image_path):
-    """
-    Searches for an image on screen and clicks on it if found.
-    """
-    buttonloc = pyautogui.locateOnScreen(image_path)
-    if buttonloc is None:
-        print(f"Couldn't find the download button!")
-    else:
-        center = pyautogui.center(buttonloc)
-        oldpos = pyautogui.position()
-        print(f"Found the download button, clicking on [{center[0]}, {center[1]}].")
-        pyautogui.click(x=center[0], y=center[1])
-        pyautogui.moveTo(oldpos)
-
 def main():
+    enable_windows_dpi_awareness()
     available_networks = get_available_networks()
     inf = choose_network_interface(available_networks)
     print(f"{inf} selected.")
